@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Amor te amo</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --spotify-black: #121212;
+            --spotify-grey: #b3b3b3;
+            --spotify-white: #ffffff;
+            --spotify-green: #1db954;
+            /* Gradiente de fundo romântico */
+            --bg-gradient: linear-gradient(180deg, #6b2d2d 0%, #121212 80%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Circular', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background: var(--spotify-black);
+            background-image: var(--bg-gradient);
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            color: var(--spotify-white);
+            height: 100vh;
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* --- Header --- */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            font-size: 1.2rem;
+        }
+
+        .header-title {
+            text-align: center;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--spotify-white);
+        }
+
+        .header-subtitle {
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+
+        /* --- Album Art --- */
+        .album-container {
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-grow: 1;
+            /* Ocupa o espaço disponível */
+        }
+
+        .album-art {
+            width: 100%;
+            max-width: 350px;
+            aspect-ratio: 1/1;
+            object-fit: cover;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            /* PLACEHOLDER: Imagem padrão caso não tenha foto */
+            background-color: #333;
+        }
+
+        /* --- Track Info --- */
+        .track-info {
+            padding: 0 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .track-text h1 {
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+            /* Efeito de marquee se o texto for muito longo */
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .track-text p {
+            color: var(--spotify-grey);
+            font-size: 1rem;
+        }
+
+        .like-btn {
+            color: var(--spotify-green);
+            /* Cor do like ativo */
+            font-size: 1.5rem;
+        }
+
+        /* --- Progress Bar --- */
+        .progress-container {
+            padding: 0 25px;
+            margin-top: 10px;
+        }
+
+        .progress-bar {
+            width: 100%;
+            -webkit-appearance: none;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 2px;
+            outline: none;
+            cursor: pointer;
+        }
+
+        .progress-bar::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 12px;
+            height: 12px;
+            background: var(--spotify-white);
+            border-radius: 50%;
+            cursor: pointer;
+        }
+
+        .time-stamps {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.8rem;
+            color: var(--spotify-grey);
+            margin-top: 8px;
+        }
+
+        /* --- Controls --- */
+        .controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 25px 40px 25px;
+        }
+
+        .control-btn {
+            background: none;
+            border: none;
+            color: var(--spotify-white);
+            font-size: 1.5rem;
+            cursor: pointer;
+            opacity: 0.9;
+        }
+
+        .control-btn:active {
+            opacity: 0.6;
+        }
+
+        .play-btn {
+            width: 65px;
+            height: 65px;
+            background-color: var(--spotify-white);
+            color: black;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 2rem;
+        }
+
+        .secondary-control {
+            color: var(--spotify-grey);
+            font-size: 1.2rem;
+        }
+
+        /* --- SEÇÃO ROLÁVEL (Contador) --- */
+        .lyrics-section {
+            background-color: #6b2d2d;
+            /* Cor sólida combinando com gradiente */
+            margin: 0 10px 20px 10px;
+            border-radius: 20px;
+            padding: 30px 20px;
+            color: white;
+            min-height: 400px;
+            /* Para forçar o scroll */
+            position: relative;
+        }
+
+        .lyrics-header {
+            font-weight: bold;
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .counter-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .counter-item {
+            background: rgba(0, 0, 0, 0.2);
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .counter-number {
+            font-size: 2rem;
+            font-weight: bold;
+            display: block;
+        }
+
+        .counter-label {
+            font-size: 0.8rem;
+            color: rgba(255, 255, 255, 0.7);
+            text-transform: uppercase;
+        }
+
+        .message-box {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 10px;
+            line-height: 1.6;
+            font-size: 1rem;
+        }
+
+        /* Animação para scroll */
+        .scroll-indicator {
+            text-align: center;
+            font-size: 0.8rem;
+            color: var(--spotify-grey);
+            margin-bottom: 10px;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+
+            0%,
+            20%,
+            50%,
+            80%,
+            100% {
+                transform: translateY(0);
+            }
+
+            40% {
+                transform: translateY(-5px);
+            }
+
+            60% {
+                transform: translateY(-3px);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="header">
+        <i class="fas fa-chevron-down"></i>
+        <div class="header-title">
+            Tocando da playlist<br>
+            <span class="header-subtitle">Nossa História</span>
+        </div>
+        <i class="fas fa-ellipsis-h"></i>
+    </div>
+
+    <div class="album-container">
+        <img src="amorrr.jpeg" alt="Foto do Casal" class="album-art">
+    </div>
+
+    <div class="track-info">
+        <div class="track-text">
+            <h1>Die With a Smile</h1>
+            <p>Matheus e Carol • Eu te amo amorrrr</p>
+        </div>
+        <i class="fas fa-heart like-btn"></i>
+    </div>
+
+    <audio id="audio-player" src="DieWithASmile.mp3"></audio>
+
+    <div class="progress-container">
+        <input type="range" class="progress-bar" id="progress-bar" value="0" min="0" step="1">
+        <div class="time-stamps">
+            <span id="current-time">0:00</span>
+            <span id="duration">0:00</span>
+        </div>
+    </div>
+
+    <div class="controls">
+        <button class="control-btn secondary-control"><i class="fas fa-shuffle"></i></button>
+        <button class="control-btn" id="prev-btn"><i class="fas fa-backward-step"></i></button>
+
+        <button class="control-btn play-btn" id="play-pause-btn">
+            <i class="fas fa-play"></i>
+        </button>
+
+        <button class="control-btn" id="next-btn"><i class="fas fa-forward-step"></i></button>
+        <button class="control-btn secondary-control"><i class="fas fa-repeat"></i></button>
+    </div>
+
+    <div class="scroll-indicator">
+        Deslize para baixo <i class="fas fa-chevron-down"></i>
+    </div>
+
+    <div class="lyrics-section">
+        <div class="lyrics-header">Tempo Juntos</div>
+
+        <div class="counter-grid">
+            <div class="counter-item">
+                <span class="counter-number" id="years">0</span>
+                <span class="counter-label">Anos</span>
+            </div>
+            <div class="counter-item">
+                <span class="counter-number" id="months">0</span>
+                <span class="counter-label">Meses</span>
+            </div>
+            <div class="counter-item">
+                <span class="counter-number" id="days">0</span>
+                <span class="counter-label">Dias</span>
+            </div>
+            <div class="counter-item">
+                <span class="counter-number" id="hours">0</span>
+                <span class="counter-label">Horas</span>
+            </div>
+            <div class="counter-item">
+                <span class="counter-number" id="minutes">0</span>
+                <span class="counter-label">Minutos</span>
+            </div>
+            <div class="counter-item">
+                <span class="counter-number" id="seconds">0</span>
+                <span class="counter-label">Segundos</span>
+            </div>
+        </div>
+
+
+        <div style="margin: 100px 0;" class="message-box">
+            <div class="lyrics-header">Para meu Amor</div>
+            <p>
+                Oi meu amor, fiz esse sitezinho pra gente.<br><br>
+                Cada segundo que passa nessa música é um segundo a mais que sou feliz com você.
+                Obrigado por ser minha parceira desde aquele dia em março.
+                <br><br>
+                Vamos ficar juntos até a morte, você eh tudo pra mim, a minha princesa...
+                <br><br>
+                Te amo muito, você eh o amor da minha vida inteira ❤️
+            </p>
+        </div>
+        <div style="margin: 100px 0;" class="message-box">
+            <div class="lyrics-header">A gente pra sempre</div>
+            <img src="amor1.jpeg" class="album-art" alt="">
+            <img src="amor2.jpeg" alt="" class="album-art">
+            <img src="amor3.jpeg" alt="" class="album-art">
+        </div>
+    </div>
+
+    <script>
+        // --- Lógica do Player ---
+        const audio = document.getElementById('audio-player');
+        const playBtn = document.getElementById('play-pause-btn');
+        const playIcon = playBtn.querySelector('i');
+        const progressBar = document.getElementById('progress-bar');
+        const currentTimeEl = document.getElementById('current-time');
+        const durationEl = document.getElementById('duration');
+
+        // Formatar tempo (segundos para mm:ss)
+        function formatTime(seconds) {
+            const min = Math.floor(seconds / 60);
+            const sec = Math.floor(seconds % 60);
+            return `${min}:${sec < 10 ? '0' : ''}${sec}`;
+        }
+
+        // Tocar / Pausar
+        playBtn.addEventListener('click', () => {
+            if (audio.paused) {
+                audio.play();
+                playIcon.classList.remove('fa-play');
+                playIcon.classList.add('fa-pause');
+            } else {
+                audio.pause();
+                playIcon.classList.remove('fa-pause');
+                playIcon.classList.add('fa-play');
+            }
+        });
+
+        // Atualizar barra de progresso e tempo
+        audio.addEventListener('timeupdate', () => {
+            const current = audio.currentTime;
+            const duration = audio.duration;
+
+            // Verifica se duration é um número válido (evita NaN)
+            if (!isNaN(duration)) {
+                progressBar.max = duration;
+                progressBar.value = current;
+                currentTimeEl.textContent = formatTime(current);
+                durationEl.textContent = formatTime(duration);
+            }
+        });
+
+        // Permitir arrastar a barra (seek)
+        progressBar.addEventListener('input', () => {
+            audio.currentTime = progressBar.value;
+        });
+
+        // Carregar duração inicial
+        audio.addEventListener('loadedmetadata', () => {
+            durationEl.textContent = formatTime(audio.duration);
+            progressBar.max = audio.duration;
+        });
+
+
+        // --- Lógica do Contador de Relacionamento ---
+
+        // Data de início: 28 de Março de 2024, às 21:30
+        const startDate = new Date('2024-03-28T21:30:00');
+
+        function updateCounter() {
+            const now = new Date();
+
+            // Cálculo básico de diferença em milissegundos
+            let diff = now - startDate;
+
+            // Cálculos matemáticos
+            const oneSecond = 1000;
+            const oneMinute = oneSecond * 60;
+            const oneHour = oneMinute * 60;
+            const oneDay = oneHour * 24;
+            const oneYear = oneDay * 365.25; // Aproximação considerando bissexto
+            const oneMonth = oneDay * 30.44; // Média de dias no mês
+
+            // Anos
+            const years = Math.floor(diff / oneYear);
+            diff -= years * oneYear;
+
+            // Meses
+            const months = Math.floor(diff / oneMonth);
+            diff -= months * oneMonth;
+
+            // Dias
+            const days = Math.floor(diff / oneDay);
+            diff -= days * oneDay;
+
+            // Horas
+            const hours = Math.floor(diff / oneHour);
+            diff -= hours * oneHour;
+
+            // Minutos
+            const minutes = Math.floor(diff / oneMinute);
+            diff -= minutes * oneMinute;
+
+            // Segundos
+            const seconds = Math.floor(diff / oneSecond);
+
+            // Atualizar HTML
+            document.getElementById('years').innerText = years;
+            document.getElementById('months').innerText = months;
+            document.getElementById('days').innerText = days;
+            document.getElementById('hours').innerText = hours;
+            document.getElementById('minutes').innerText = minutes;
+            document.getElementById('seconds').innerText = seconds;
+        }
+
+        // Atualizar a cada segundo
+        setInterval(updateCounter, 1000);
+        updateCounter(); // Chamada inicial
+
+    </script>
+</body>
+
+</html>
